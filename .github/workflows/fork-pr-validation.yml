@@ -54,7 +54,7 @@ jobs:
         run: |
           npx prettier --check \
             packages/adapters/deepseek-harness/src/model-catalog.ts \
-            packages/adapters/deepseek-harness/test/deepseek-harness.test.ts \
+            packages/adapters/deepseek-harness/test/deepseek-harness-adapter.test.ts \
             docs/evidence/deepseek-harness-model-description.md
           cargo fmt --all --check
           npm run lint
@@ -102,7 +102,7 @@ jobs:
         run: |
           npx prettier --check \
             packages/adapters/deepseek-harness/src/model-catalog.ts \
-            packages/adapters/deepseek-harness/test/deepseek-harness.test.ts \
+            packages/adapters/deepseek-harness/test/deepseek-harness-adapter.test.ts \
             docs/evidence/deepseek-harness-model-description.md
           cargo fmt --all --check
           npm run lint
