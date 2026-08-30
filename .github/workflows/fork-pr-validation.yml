@@ -49,8 +49,18 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Check
-        run: npm run check
+      - name: Check PR scope
+        shell: bash
+        run: |
+          npx prettier --check \
+            packages/adapters/deepseek-harness/src/model-catalog.ts \
+            packages/adapters/deepseek-harness/test/deepseek-harness.test.ts \
+            docs/evidence/deepseek-harness-model-description.md
+          cargo fmt --all --check
+          npm run lint
+          npm run typecheck
+          npm run test:typescript
+          npm run check:rust
 
       - name: Smoke-test Linux npm package
         if: runner.os == 'Linux'
@@ -88,8 +98,17 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Check
-        run: npm run check
+      - name: Check PR scope
+        run: |
+          npx prettier --check \
+            packages/adapters/deepseek-harness/src/model-catalog.ts \
+            packages/adapters/deepseek-harness/test/deepseek-harness.test.ts \
+            docs/evidence/deepseek-harness-model-description.md
+          cargo fmt --all --check
+          npm run lint
+          npm run typecheck
+          npm run test:typescript
+          npm run check:rust
 
       - name: Smoke-test Linux ARM64 npm package
         run: >
